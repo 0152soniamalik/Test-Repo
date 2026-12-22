@@ -1,0 +1,29 @@
+
+name: HTML Validation
+
+on:
+  push:
+    paths:
+      - 'index.html'
+  pull_request:
+    paths:
+      - 'index.html'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install HTML Validator
+        run: npm install -g html-validate
+
+      - name: Validate HTML
+        run: html-validate index.html
